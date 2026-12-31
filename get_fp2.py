@@ -26,6 +26,8 @@
 
 import sys
 import json
+import argparse
+from pathlib import Path
 import logging
 from urllib.parse import quote
 from pubchem_http import pubchem_get
@@ -75,10 +77,33 @@ def process_cas_numbers(cas_numbers):
             results[cas] = []
     return results
 
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(
+        description=(
+            "Fetch flash point data from PubChem for CAS numbers read from stdin "
+            "(one per line) or given as arguments. Prints a JSON object to stdout."
+        ),
+        epilog=r'Example: printf "50-00-0\n64-17-5\n" | python get_fp2.py',
+    )
+    parser.add_argument(
+        "cas",
+        nargs="*",
+        help="CAS numbers. If none are given, CAS numbers are read from stdin.",
+    )
+    return parser.parse_args(argv)
+
+
 if __name__ == "__main__":
+    # Only parse the command line when this file is the program being run.
+    # Under runpy (used by the tests) sys.argv belongs to the caller.
+    invoked_directly = Path(sys.argv[0]).name == Path(__file__).name if sys.argv and sys.argv[0] else False
+    args = parse_args() if invoked_directly else parse_args([])
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-    # Read CAS numbers from stdin (one per line)
-    cas_numbers = [line.strip() for line in sys.stdin if line.strip()]
+    if args.cas:
+        cas_numbers = [cas.strip() for cas in args.cas if cas.strip()]
+    else:
+        # Read CAS numbers from stdin (one per line)
+        cas_numbers = [line.strip() for line in sys.stdin if line.strip()]
     results = process_cas_numbers(cas_numbers)
     # Print results as JSON to stdout
     print(json.dumps(results))
