@@ -2,7 +2,10 @@ from contextlib import redirect_stdout
 import io
 import json
 import runpy
+import subprocess
+import sys
 import unittest
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 import requests
@@ -34,3 +37,17 @@ class LookupTests(unittest.TestCase):
              patch("pubchem_http.pubchem_get", side_effect=requests.Timeout), self.assertLogs(level="WARNING"):
             runpy.run_module("get_fp2", run_name="__main__")
         self.assertEqual(json.loads(output.getvalue()), {"64-17-5": []})
+
+    def test_help_prints_usage_and_does_not_query(self):
+        script = Path(__file__).resolve().parents[1] / "get_fp2.py"
+        proc = subprocess.run(
+            [sys.executable, str(script), "--help"],
+            stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=30,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("usage:", proc.stdout)
+        self.assertNotIn("{", proc.stdout)
+
+    def test_cas_arguments_are_parsed(self):
+        self.assertEqual(lookup.parse_args(["64-17-5", "50-00-0"]).cas, ["64-17-5", "50-00-0"])
+        self.assertEqual(lookup.parse_args([]).cas, [])
