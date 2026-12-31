@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PubChem Flash Point Retriever — Flash point data from PubChem by CAS number</title>
+  <meta name="description" content="MATLAB function and Python script to retrieve flash point information from PubChem for given CAS numbers.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#main">PubChem Flash Point Retriever</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#download">Download</a></li>
+          <li><a href="#workflow">How it works</a></li>
+          <li><a href="#docs">Documentation</a></li>
+          <li><a href="#cite">Citation</a></li>
+          <li><a href="https://github.com/glsalierno/pubchem-flashpoint-retriever">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="title">
+      <div class="wrap intro-grid solo">
+        <div>
+          <p class="release-line"><a class="version" href="https://github.com/glsalierno/pubchem-flashpoint-retriever/releases/tag/PubChem_retrieve">v1.0.0</a></p>
+          <h1 id="title">PubChem Flash Point Retriever</h1>
+          <p class="summary">A MATLAB function and Python script to retrieve <strong>flash point</strong> information from <strong>PubChem</strong> for given CAS numbers.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#download">Get the code</a>
+            <a class="btn" href="https://github.com/glsalierno/pubchem-flashpoint-retriever#readme">Read the docs</a>
+            <a class="btn" href="https://github.com/glsalierno/pubchem-flashpoint-retriever">View source</a>
+          </div>
+          <p class="intro-meta">Python 3.x · MATLAB · MIT-licensed software</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="kicker">Latest release · February 3, 2026</p>
+          <h2 id="download-title">Get PubChem Flash Point Retriever v1.0.0</h2>
+          <p>The release has no separate download files, so the source archives are the release downloads.</p>
+        </div>
+        <div class="cards">
+          <article class="cardlet featured">
+            <p class="tag">Recommended</p>
+            <h3>Source .zip</h3>
+            <p>GitHub source archive for the PubChem_retrieve tag.</p>
+            <p class="card-end"><a href="https://github.com/glsalierno/pubchem-flashpoint-retriever/archive/refs/tags/PubChem_retrieve.zip">Download source .zip →</a></p>
+          </article>
+          <article class="cardlet">
+            <p class="tag">Source release</p>
+            <h3>Source .tar.gz</h3>
+            <p>The same PubChem_retrieve source as a gzip-compressed archive.</p>
+            <p class="card-end"><a href="https://github.com/glsalierno/pubchem-flashpoint-retriever/archive/refs/tags/PubChem_retrieve.tar.gz">Download source .tar.gz →</a></p>
+          </article>
+          <article class="cardlet">
+            <p class="tag">Repository</p>
+            <h3>Clone with git</h3>
+            <p>Clone the repository to follow the default branch.</p>
+            <p class="card-end"><a href="https://github.com/glsalierno/pubchem-flashpoint-retriever">Open the repository →</a></p>
+          </article>
+        </div>
+        <p class="note"><a href="https://github.com/glsalierno/pubchem-flashpoint-retriever/releases/tag/PubChem_retrieve">PubChem_retrieve release notes</a> · <a href="https://github.com/glsalierno/pubchem-flashpoint-retriever/releases">All releases</a></p>
+
+        <div class="install" id="install">
+          <h3>Install and run</h3>
+          <p>Keep the Python and MATLAB files together and ensure <code>python</code> is on PATH.</p>
+          <div class="commands">
+            <div class="terminal">
+              <h4>Python requirements</h4>
+              <pre tabindex="0" role="region" aria-label="Python requirements commands"><code>python -m pip install -r requirements.txt</code></pre>
+            </div>
+            <div class="terminal">
+              <h4>MATLAB batch example</h4>
+              <pre tabindex="0" role="region" aria-label="MATLAB batch example commands"><code>results = fetchFlashPoints({&#x27;50-00-0&#x27;, &#x27;64-17-5&#x27;});</code></pre>
+            </div>
+          </div>
+          <p class="note">Results are a cell array of CAS numbers and flash-point lists. An empty list can mean no annotation or a failed request; it does not imply nonflammability.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-tint" id="workflow" aria-labelledby="workflow-title">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="kicker">How it works</p>
+          <h2 id="workflow-title">From CAS numbers to flash point records</h2>
+          <p>The MATLAB function calls the Python script, which queries PubChem and returns JSON.</p>
+        </div>
+        <ol class="steps steps-3">
+          <li><h3>Provide CAS numbers</h3><p>Pass a cell array of CAS numbers, for example formaldehyde and ethanol.</p></li>
+          <li><h3>Query PubChem</h3><p><code>get_fp2.py</code> queries the PubChem API and writes one JSON object to stdout.</p></li>
+          <li><h3>Read the results</h3><p><code>fetchFlashPoints.m</code> parses the result into a cell array of CAS numbers and flash-point lists.</p></li>
+        </ol>
+        <figure class="diagram">
+          <svg class="wide" viewBox="0 0 1080 130" role="img" aria-labelledby="dg-w-t dg-w-d">
+<title id="dg-w-t">Workflow</title>
+<desc id="dg-w-d">CAS numbers then Python script then Flash point records</desc>
+<defs><marker id="arr-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0 L10 5 L0 10Z"/></marker></defs>
+<rect class="dg-main" x="10.0" y="22" width="330.7" height="86" rx="12"/>
+<text class="dg-title" x="175.3" y="58">CAS numbers</text>
+<text class="dg-sub" x="175.3" y="84">MATLAB cell array</text>
+<path class="dg-line" d="M340.7 65 H370.7" marker-end="url(#arr-w)"/>
+<rect class="dg-box" x="374.7" y="22" width="330.7" height="86" rx="12"/>
+<text class="dg-title" x="540.0" y="58">Python script</text>
+<text class="dg-sub" x="540.0" y="84">PubChem query</text>
+<path class="dg-line" d="M705.3 65 H735.3" marker-end="url(#arr-w)"/>
+<rect class="dg-main" x="739.3" y="22" width="330.7" height="86" rx="12"/>
+<text class="dg-title" x="904.7" y="58">Flash point records</text>
+<text class="dg-sub" x="904.7" y="84">Cell array</text>
+</svg>
+<svg class="narrow" viewBox="0 0 320 325" role="img" aria-labelledby="dg-n-t dg-n-d">
+<title id="dg-n-t">Workflow</title>
+<desc id="dg-n-d">CAS numbers then Python script then Flash point records</desc>
+<defs><marker id="arr-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0 L10 5 L0 10Z"/></marker></defs>
+<rect class="dg-main" x="10" y="10" width="300" height="70" rx="12"/>
+<text class="dg-title" x="160" y="39">CAS numbers</text>
+<text class="dg-sub" x="160" y="63">MATLAB cell array</text>
+<path class="dg-line" d="M160 80 V111" marker-end="url(#arr-n)"/>
+<rect class="dg-box" x="10" y="115" width="300" height="70" rx="12"/>
+<text class="dg-title" x="160" y="144">Python script</text>
+<text class="dg-sub" x="160" y="168">PubChem query</text>
+<path class="dg-line" d="M160 185 V216" marker-end="url(#arr-n)"/>
+<rect class="dg-main" x="10" y="220" width="300" height="70" rx="12"/>
+<text class="dg-title" x="160" y="249">Flash point records</text>
+<text class="dg-sub" x="160" y="273">Cell array</text>
+</svg>
+          <figcaption>Workflow as described in the README.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block" id="docs" aria-labelledby="docs-title">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="kicker">Guides and reference</p>
+          <h2 id="docs-title">Documentation</h2>
+          <p>Repository notes.</p>
+        </div>
+        <ul class="doc-list">
+          <li><a href="https://github.com/glsalierno/pubchem-flashpoint-retriever#readme"><div><strong>README</strong><span>Files, requirements, usage, and notes.</span></div></a></li>
+          <li><a href="https://github.com/glsalierno/pubchem-flashpoint-retriever/blob/main/SECURITY.md"><div><strong>Security policy</strong><span>How to report a vulnerability.</span></div></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="cite" aria-labelledby="cite-title">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="kicker">Cite this software</p>
+          <h2 id="cite-title">Citation</h2>
+        </div>
+        <div class="citation">
+          <p class="citation-note">The repository homepage points to this Zenodo concept DOI.</p>
+          <ul class="citation-links">
+            <li><span>Concept DOI (all versions)</span><a href="https://doi.org/10.5281/zenodo.18475366">10.5281/zenodo.18475366</a></li>
+            <li><span>Version DOI (v1.0.0)</span><a href="https://doi.org/10.5281/zenodo.18475367">10.5281/zenodo.18475367</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <div class="wrap bottom-inner">
+      <div>
+        <p class="bottom-title">PubChem Flash Point Retriever v1.0.0</p>
+        <p>Software released under the <a href="https://github.com/glsalierno/pubchem-flashpoint-retriever/blob/main/LICENSE">MIT License</a>.</p>
+      </div>
+      <nav class="bottom-links" aria-label="Contact and project links">
+        <a href="https://github.com/glsalierno/pubchem-flashpoint-retriever/issues">Contact via GitHub comment</a>
+        <a href="https://orcid.org/0000-0002-2903-0575">ORCID</a>
+        <a href="https://github.com/glsalierno/pubchem-flashpoint-retriever/issues/new">Open a new issue</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

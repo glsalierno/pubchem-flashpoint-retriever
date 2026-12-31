@@ -4,6 +4,8 @@
 
 This repository provides a MATLAB function and Python script to retrieve flash point information from PubChem for given CAS numbers. Focuses on experimental properties; supports batch processing.
 
+Landing page: [pubchem-flashpoint-retriever site](https://glsalierno.github.io/pubchem-flashpoint-retriever/) (published from `site/` once GitHub Pages is enabled).
+
 ## Files
 - `fetchFlashPoints.m`: MATLAB function for CAS input and result parsing.
 - `get_fp2.py`: Python script for PubChem API queries and JSON output.
